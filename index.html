@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folkestone Locals' Guide</title>
+<meta name="claude:search" content="A tabbed local's guide to Folkestone on the Kent coast. Tabs list places to go, places to eat, drink and get coffee, plus Sandgate and other mentions, each with a short write-up and a photo slot. Quiet, minimal look in stone grey and charcoal with square edges, thin lines and a few small hidden crabs. Also called a travel guide or city guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: quiet wordmark, text-only tab rail with hairlines, square image-led entries, one accent colour reserved for crabs and the active tab. */
+:root{
+  --bg:#eef2f0; --paper:#eef2f0; --ink:#14201f; --muted:#2f6f73; --coral:#d8573c; --line:#c2d4d1; --tint:#dce8e5;
+  --body:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1819; --paper:#0e1819; --ink:#e6eeec; --muted:#7ab8bb; --coral:#ee6c50; --line:#243a3c; --tint:#162728; color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1819; --paper:#0e1819; --ink:#e6eeec; --muted:#7ab8bb; --coral:#ee6c50; --line:#243a3c; --tint:#162728; color-scheme:dark}
+*{box-sizing:border-box;border-radius:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;font-weight:400;-webkit-font-smoothing:antialiased}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="crab" viewBox="0 0 64 40">
+    <g fill="currentColor">
+      <ellipse cx="32" cy="24" rx="14" ry="9"/>
+      <path d="M18 20c-6-1-11-6-10-12 1-4 6-5 8-2 1 2-1 4-3 4 0 3 3 5 7 5z"/>
+      <path d="M46 20c6-1 11-6 10-12-1-4-6-5-8-2-1 2 1 4 3 4 0 3-3 5-7 5z"/>
+      <circle cx="27" cy="12" r="2.6"/><circle cx="37" cy="12" r="2.6"/>
+    </g>
+    <g stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none">
+      <path d="M22 28l-8 6M23 31l-5 7M42 28l8 6M41 31l5 7"/>
+    </g>
+  </symbol>
+</svg>
+
+<style>
+.mast{max-width:1100px;margin:0 auto;padding:56px 28px 40px;position:relative}
+.mast h1{font:500 clamp(28px,4vw,40px)/1.1 var(--mono);letter-spacing:-.03em;margin:0}
+.mast p.lede{max-width:44ch;margin:14px 0 0;color:var(--muted);font-size:16px}
+.mast .peek{position:absolute;right:28px;top:60px;width:38px;color:var(--coral);background:none;border:0;padding:0;cursor:pointer;opacity:.9;transition:transform .6s ease}
+.mast .peek svg{width:100%;height:auto;display:block}
+.mast .peek.go{transform:translateX(-120px)}
+.mast .peek:focus-visible,.tab:focus-visible,.sub:focus-visible,.ph:focus-visible{outline:2px solid var(--coral);outline-offset:4px}
+</style>
+<header class="mast">
+  <h1>Folkestone</h1>
+  <p class="lede">Where to go, where to eat, where to drink and where to get a decent coffee.</p>
+  <button class="peek" id="peek" type="button" aria-label="A Folkestone crab. Click to make it scuttle."><svg><use href="#crab"/></svg></button>
+</header>
+
+<style>
+.rail{position:sticky;top:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.rail-in{max-width:1100px;margin:0 auto;padding:0 28px;display:flex;gap:30px;overflow-x:auto;scrollbar-width:none}
+.rail-in::-webkit-scrollbar{display:none}
+.tab{flex:none;background:none;border:0;font:400 13px var(--mono);letter-spacing:.01em;color:var(--muted);padding:15px 0;cursor:pointer;white-space:nowrap;position:relative}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--ink);font-weight:500}
+.tab[aria-selected="true"]{box-shadow:inset 0 -2px 0 var(--coral)}
+.subs{max-width:1100px;margin:26px auto 0;padding:0 28px;display:flex;gap:6px 24px;flex-wrap:wrap}
+.subs[hidden]{display:none}
+.sub{font:400 13px var(--mono);letter-spacing:.01em;color:var(--muted);background:none;border:0;padding:4px 0;cursor:pointer;border-bottom:1px solid transparent}
+.sub:hover{color:var(--ink)}
+.sub[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+</style>
+<nav class="rail" aria-label="Guide sections"><div class="rail-in" role="tablist" id="tabs"></div></nav>
+<div class="subs" role="tablist" id="subs" aria-label="Places to go" hidden></div>
+
+<style>
+main{max-width:1100px;margin:0 auto;padding:44px 28px 90px}
+main h2{font:500 clamp(22px,2.8vw,28px)/1.2 var(--mono);letter-spacing:-.02em;margin:0 0 36px;text-wrap:balance}
+.intro{max-width:60ch;color:var(--muted);margin:-14px 0 40px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:52px 36px}
+.card{display:flex;flex-direction:column;min-width:0}
+.card .body{padding-top:16px}
+.card.text .body{padding-top:14px;border-top:1px solid var(--line)}
+.card h3{font-weight:500;font-size:19px;line-height:1.25;letter-spacing:-.01em;margin:0 0 8px}
+.card p{margin:0;font-size:15px;color:color-mix(in srgb,var(--ink) 78%,transparent);line-height:1.65}
+.ph{position:relative;aspect-ratio:4/3;display:flex;align-items:flex-end;padding:0;border:0;width:100%;cursor:pointer;text-align:left;color:var(--muted);overflow:hidden;background:var(--tint)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:100%;transition:opacity .25s}
+.ph:hover img{opacity:.92}
+.ph .tag{position:relative;z-index:1;font:400 11px var(--mono);letter-spacing:.02em;margin:0;padding:12px 14px;color:var(--muted)}
+.ph.has .tag{display:none}
+.ph .hidecrab{position:absolute;right:12px;top:10px;width:24px;color:var(--coral);opacity:.6}
+.ph.has .hidecrab{display:none}
+.ph .hidecrab svg{width:100%;height:auto;display:block}
+.pic{position:relative;aspect-ratio:4/3;background:var(--tint);overflow:hidden}
+.track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.track:focus-visible{outline:2px solid var(--coral);outline-offset:-2px}
+.slide{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:start}
+.slide img{display:block;width:100%;height:100%;object-fit:cover;max-width:100%}
+.pic .nav{position:absolute;right:0;bottom:0;display:flex;align-items:center;background:var(--bg);font:400 12px var(--mono);color:var(--ink)}
+.pic .nav button{width:36px;height:34px;border:0;background:none;color:var(--ink);font:400 15px var(--mono);cursor:pointer}
+.pic .nav button:hover{color:var(--coral)}
+.pic .nav button:focus-visible{outline:2px solid var(--coral);outline-offset:-2px}
+.pic .cnt{min-width:42px;text-align:center}
+.pic .hidecrab{position:absolute;left:10px;top:10px;width:22px;color:var(--coral);opacity:.9;pointer-events:none}
+.pic .hidecrab svg{width:100%;height:auto;display:block}
+.feature{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:start;margin-bottom:56px}
+.feature .ph,.feature .pic{aspect-ratio:4/3}
+.feature .copy p{margin:0 0 1.1em;max-width:54ch;font-size:17px;color:var(--ink)}
+.copy.intro{margin:0 0 28px}.copy.intro p{margin:0 0 1.1em;max-width:62ch;font-size:17px;color:var(--ink)}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:52px 36px}
+@media (max-width:760px){.feature{grid-template-columns:1fr;gap:28px}.mast{padding-top:40px}.mast .peek{width:32px;top:44px}main{padding-top:34px}}
+</style>
+<main id="main" tabindex="-1"></main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:34px 28px 48px;text-align:center;color:var(--muted);font-size:13px}
+footer .walk{display:block;width:26px;margin:0 auto 12px;color:var(--coral);opacity:.8}
+footer .walk svg{width:100%;height:auto;display:block}
+</style>
+<footer><span class="walk"><svg><use href="#crab"/></svg></span>Written by a local, for a friend who's coming to visit.</footer>
+
+<script>
+const IMGS={"places/the-harbour-arm":[{"s":"images/places/the-harbour-arm-1.webp","p":"0% 0%"},{"s":"images/places/the-harbour-arm-2.webp","p":"100% 0%"},{"s":"images/places/the-harbour-arm-3.webp","p":"12% 0%"},{"s":"images/places/the-harbour-arm-4.webp","p":"4% 0%"},{"s":"images/places/the-harbour-arm-5.webp","p":"85% 0%"},{"s":"images/places/the-harbour-arm-6.webp","p":"0% 0%"}],"places/the-leas":[{"s":"images/places/the-leas-1.webp","p":"12% 0%"}],"places/upper-leas":[{"s":"images/places/upper-leas-1.webp","p":"0% 29%"},{"s":"images/places/upper-leas-2.webp","p":"0% 100%"},{"s":"images/places/upper-leas-3.webp","p":"21% 0%"}],"places/lower-leas":[{"s":"images/places/lower-leas-1.webp","p":"0% 0%"},{"s":"images/places/lower-leas-2.webp","p":"0% 0%"}],"places/the-creative-quarter":[{"s":"images/places/the-creative-quarter-1.webp","p":"0% 0%"},{"s":"images/places/the-creative-quarter-2.webp","p":"0% 16%"}],"places/sunny-sands":[{"s":"images/places/sunny-sands-1.webp","p":"0% 0%"}],"places/folkestone-beach":[{"s":"images/places/folkestone-beach-1.webp","p":"0% 99%"}],"places/mermaid-beach":[{"s":"images/places/mermaid-beach-1.webp","p":"0% 0%"}],"eat/rocksalt":[{"s":"images/eat/rocksalt-1.webp","p":"0% 0%"},{"s":"images/eat/rocksalt-2.webp","p":"0% 57%"},{"s":"images/eat/rocksalt-3.webp","p":"0% 83%"},{"s":"images/eat/rocksalt-4.webp","p":"0% 49%"}],"eat/little-rock":[{"s":"images/eat/little-rock-1.webp","p":"0% 0%"},{"s":"images/eat/little-rock-2.webp","p":"27% 0%"}],"eat/marleys":[{"s":"images/eat/marleys-1.webp","p":"0% 0%"},{"s":"images/eat/marleys-2.webp","p":"0% 0%"},{"s":"images/eat/marleys-3.webp","p":"0% 0%"}],"eat/keppels":[{"s":"images/eat/keppels-1.webp","p":"0% 52%"},{"s":"images/eat/keppels-2.webp","p":"0% 38%"}],"eat/pomus":[{"s":"images/eat/pomus-1.webp","p":"98% 0%"},{"s":"images/eat/pomus-2.webp","p":"0% 49%"},{"s":"images/eat/pomus-3.webp","p":"0% 37%"},{"s":"images/eat/pomus-4.webp","p":"0% 98%"}],"eat/sandy-s":[{"s":"images/eat/sandy-s-1.webp","p":"97% 0%"},{"s":"images/eat/sandy-s-2.webp","p":"0% 92%"}],"eat/annapurna":[{"s":"images/eat/annapurna-1.webp","p":"0% 0%"},{"s":"images/eat/annapurna-2.webp","p":"0% 0%"}],"eat/9-dragons":[{"s":"images/eat/9-dragons-1.webp","p":"0% 11%"}],"eat/burrito-buoy":[{"s":"images/eat/burrito-buoy-1.webp","p":"50% 28%"},{"s":"images/eat/burrito-buoy-2.webp","p":"0% 91%"}],"eat/the-harbour-inn":[{"s":"images/eat/the-harbour-inn-1.webp","p":"0% 0%"},{"s":"images/eat/the-harbour-inn-2.webp","p":"0% 0%"},{"s":"images/eat/the-harbour-inn-3.webp","p":"0% 24%"},{"s":"images/eat/the-harbour-inn-4.webp","p":"0% 98%"},{"s":"images/eat/the-harbour-inn-5.webp","p":"21% 0%"}],"eat/panataria":[{"s":"images/eat/panataria-1.webp","p":"0% 0%"},{"s":"images/eat/panataria-2.webp","p":"0% 86%"}],"eat/massimo-s":[{"s":"images/eat/massimo-s-1.webp","p":"0% 0%"}],"drink/the-potting-shed":[{"s":"images/drink/the-potting-shed-1.webp","p":"0% 0%"},{"s":"images/drink/the-potting-shed-2.webp","p":"77% 0%"}],"drink/brewing-brothers":[{"s":"images/drink/brewing-brothers-1.webp","p":"0% 46%"},{"s":"images/drink/brewing-brothers-2.webp","p":"0% 24%"}],"drink/the-blind-pig":[{"s":"images/drink/the-blind-pig-1.webp","p":"0% 0%"},{"s":"images/drink/the-blind-pig-2.webp","p":"0% 63%"}],"drink/the-folkestone-beer-shop":[{"s":"images/drink/the-folkestone-beer-shop-1.webp","p":"45% 0%"}],"drink/the-old-buoy":[{"s":"images/drink/the-old-buoy-1.webp","p":"77% 0%"}],"drink/blackmarket":[{"s":"images/drink/blackmarket-1.webp","p":"0% 100%"},{"s":"images/drink/blackmarket-2.webp","p":"0% 0%"}],"drink/gaia":[{"s":"images/drink/gaia-1.webp","p":"0% 6%"},{"s":"images/drink/gaia-2.webp","p":"0% 99%"}],"drink/docker-brewery":[{"s":"images/drink/docker-brewery-1.webp","p":"50% 58%"}],"drink/the-lighthouse-champagne-bar":[{"s":"images/drink/the-lighthouse-champagne-bar-1.webp","p":"0% 100%"}],"drink/the-pilot":[{"s":"images/drink/the-pilot-1.webp","p":"78% 0%"}],"drink/the-pullman":[{"s":"images/drink/the-pullman-1.webp","p":"70% 0%"},{"s":"images/drink/the-pullman-2.webp","p":"95% 0%"}],"coffee/brew":[{"s":"images/coffee/brew-1.webp","p":"50% 38%"}],"coffee/wave-coffee":[{"s":"images/coffee/wave-coffee-1.webp","p":"50% 16%"}],"coffee/gaia":[{"s":"images/coffee/gaia-1.webp","p":"0% 32%"}],"sandgate/the-ship-inn":[{"s":"images/sandgate/the-ship-inn-1.webp","p":"46% 0%"}],"sandgate/john-dory":[{"s":"images/sandgate/john-dory-1.webp","p":"50% 26%"}]};
+const PLACES=[
+{id:"harbour-arm",label:"The Harbour Arm",title:"The Harbour Arm",text:`This is where the Orient Express used to pull in from London and get boarded onto Boats to continue to Paris. It fell into disrepair but was beautifully restored and reopened in 2015. It's now the best way to spend a few hours with loads of restaurants, bars, local market stalls and street food, all strung along a long walk out to sea.
+
+Summer weekends bring live music on four stages, and there's an annual Oktoberfest-style weekend in the autumn and Christmas fair in the Winter. Browse the market stalls, but skip the hot food stands. Shipping containers house cute bars, and along the harbour you'll find restaurants in original Victorian train carriages. Right at the very end, the lighthouse is a champagne and English sparking wine bar, it's a windy visit but a must. On clear days you can sit here and see France.`},
+{id:"leas",label:"The Leas",title:"The Leas",text:`A long clifftop promenade with beautiful sea views, Victorian hotels and gardens. It runs on two levels, joined by the Leas Lift, a water-powered cliff lift from the 1880s which is currently being restored and will save your legs walking between the two! For now, you can take the scenic Zig-Zag path to get from the Upper Leas to the Lower Leas.`,
+ parts:[
+ {name:"Upper Leas",text:`Flat, open and easy. Benches, lawns, the bandstand and sea views the whole way. Keppels is up here, on the ground floor of The Grand, a pretty impressive Victorian Hotel (now flats) which houses a Yoko Ono artwork on top. The artwork is a blinking light that spells out 'Peace' I think in morse code and blinks it out to sea... I'm going to say it's probably not her best work but gives you an idea on the art scene Folkestone has.`},
+ {name:"Lower Leas",text:`Take the Zig-Zag path down to Lower Leas Coastal Park: wooded slopes, fresh pines, open lawns and a quick route to the beach. Greener and quieter than the top, it makes me feel like I'm in a Forest in Normandy. You can also get to Mermaid beach this way, and walk along the seafront to the Harbour Arm.`}]},
+{id:"creative-quarter",label:"The Creative Quarter",title:"The Creative Quarter",text:`The cobbled Old High Street, Tontine Street, Rendezvous Street and the lanes between: colourful shopfronts, independent shops, galleries, studios, cafes and bars. Run by the Creative Foundation, the same people behind the Folkestone Triennial, which happens every three years, art takes over the town with installations and pop-ups. Folkestone commits to keeping 25% of this art, and as a result you'll see permanent public artworks all around town which will have you asking yourself "Is that an art?". Marleys, Pomus, Blackmarket and The Old Buoy are around here.`},
+{id:"sunny-sands",label:"Sunny Sands",title:"Sunny Sands",crab:true,text:`Our sandy beach, named exactly what it is. It's completely under water at high tide, so check the tide times. When it's out, it's beautiful. From October to May, dogs can run free here and it becomes the hub of local dog life. (Unless you're Morgoth, in which case he would just run away entirely.)`},
+{id:"folkestone-beach",label:"Folkestone Beach",title:"Folkestone Beach",text:`Our long pebble beach, stretching round to the neighbouring town of Sandgate. Along it you'll find Sea Scrub Sauna, a new outdoor sauna and spa, plus mini-golf if you're into it! Dogs are allowed off lead here all year round, and there's a wooden boardwalk to save Paws if they don't like stones.`},
+{id:"mermaid-beach",label:"Mermaid Beach",title:"Mermaid Beach",crab:true,text:`A little further round the bay, and my favourite place to swim. Another Pebbly beach, part of Folkestone beach really, named because the sea breaks look like a mermaid's tail from above (look down from the Upper Leas for the effect). They break the waves from both sides, which makes the water much calmer here. Again dogs can't go off lead from May to Oct.`}
+];
+
+const EAT=[
+["Rocksalt","A fine dining restaurant right on the harbour with huge windows and sea views. Restaurant downstairs, wine bar upstairs, plus a garden terrace. Specialising in Seafood caught locally by the Trawlers, it's consistently good but on the pricier side."],
+["Little Rock","Rocksalt's casual sibling, a seafood spot in a shipping container behind the old harbour station, just before the Harbour Arm. Beachside and great for Brunch. Go for the Brunch, Bloody Mary's and Crab Benedict on Homemade Crumpets."],
+["Marleys","Gastro-comfort food in the Creative Quarter, on South Street. It's nothing crazy special but a nice brunch spot that people queue for here (but wouldn't queue for in London)."],
+["Keppels","Bar and bistro on the ground floor of The Grand on the Leas, an Edwardian former hotel. Small plates, local & seasonal produce, everything we're about and in the top 3 best restaurants. Dogs welcome."],
+["Pomus","A newer small plates restaurant, sister to the original Pomus in Margate. Also a wine bar and bottle shop. You'll find it on Tontine Street, in the old green-tiled Brewery Tap pub. Seasonal sharing plates, good korean chicken, catch of the day from the Trawlers. Dogs welcome."],
+["Sandy's","THE BEST FISH AND CHIPS IN THE WORLD? Think you know better? You're wrong. DO NOT MISS SANDY'S AND GET THE CURRY SAUCE."],
+["Annapurna","A lovely Nepalese restaurant just off the old highstreet, momo's and chow-mein. The Nepalese community is big here, as the Ghurka's are stationed nearby in Hythe. It's no-frills, but full of thrills."],
+["9 Dragons","If you fancy a takeaway this Chinese restaurant is the best Anglo-Chinese experience you'll ever have. My favourite is the mock-Chicken in Black Bean sauce but generally nothing is bad. I didn't like Chinese takeaway before 9 Dragons and I resist eating it anywhere else."],
+["Burrito Buoy","Burritos big enough to feed Bruce Bogtrotter. Other Mexican street food also available. Go hungry and prepare for it to be a dirtier side of Mexican food. Good though. Top Tip - never order extra sour cream, they serve a silly amount."],
+["The Harbour Inn","Pub on Harbour Street overlooking the inner harbour. Pints and pub food by the water, with fish specials caught locally."],
+["Panataria","A great lunch option with freshly baked Foccacia sandwiches just off the Creative Quarter."],
+["Massimo's (closed during Winter)","Closed, but still the best gelato in town and worth knowing about so I'm putting it on the list anyway."]
+];
+
+const DRINK=[
+["The Potting Shed","A workwear clothes shop owned by The Coolest Guy In Folkestone, David. It also happens to have a speakeasy cocktail bar at the back, open Thursday to Saturday. Featuring 1920s decor and communist memorabilia, they only serve cocktails from the prohibition era. Book ahead through The Potting Shed Instagram to get the password, ring the doorbell when you get there. Have the Martini."],
+["Brewing Brothers","Probably our most visited drinking destination on the Harbour Arm. Local beers from Floc brewery and 8/10 Neopolitan style pizza."],
+["The Blind Pig","Located on Tontine street, a nice bar/pub serving craft beers and small bites menu."],
+["The Folkestone Beer Shop","Independent drinking spot on Rendezvous Street. As you can probably guess they specialise in Craft Beers, but have a pretty decent wine and Natty wine selection too."],
+["The Old Buoy","Belgian bar on Tontine Street. Belgian beers, organic wines, and Flemish food like mussels and chips. Small, cosy and dog-friendly."],
+["Blackmarket","Dive bar on Tontine Street, inspired by New York. Lively on the weekend and I really like the general vibe of this place."],
+["Gaia","Coffee and cocktails on the Harbour Arm, normally closes around 9pm when they also close the Harbour. Really good Bloody Mary's, they take \"Spicy\" seriously."],
+["Docker Brewery","Local brewery in an Industrial Estate, also serving pretty good looking pizza. We've never been as it's a bit of a walk out of town, but everyone talks about it and says it's good."],
+["The Lighthouse Champagne Bar","In the 19th-century lighthouse at the very end of the Harbour Arm. Champagne with France on one side and then sip English sparkling wine with the White Cliffs of Dover on the other."],
+["The Pilot","Beach Bar looking out to sea. Our favourite place to sit on a sunny day, even if it's cooler. A beer here makes you feel like you're on Holiday."],
+["The Pullman","Kentish country pub on Church Street. Kind of the only real pub in Folkestone. Log fires, a big beer garden, homemade pies, in-house cured and smoked meats, fish from Folkestone trawlers, and a vegan menu. Dogs welcome in the bar."]
+];
+
+const COFFEE=[
+["Brew","Family-run cafe with Japanese vibes near the station. We really like the coffee here, although I always have the Matcha which they make properly. All-day breakfast, brunch and lunch, with vegan and vegetarian options."],
+["Wave Coffee","A new tiny coffee shop in a window on the Old High Street. Coming from Margate, they take beans seriously."],
+["Gaia","See Places to Drink."]
+];
+
+const SANDGATE={intro:"Ten minutes on the bus or 45 minutes' walk along the seafront from the harbour. A quieter seaside village with a pebble beach, a long high street and plenty of coffee shops. Orchard Lane Coffee House is one of them, and does pour-over coffee.",
+items:[
+["The Ship Inn","The Famous Ship Inn on Sandgate High Street. Log fires and sea views, with food in the bar or restaurant. The roof terrace is lovely to sit at and look out to sea (if it's not raining)"],
+["John Dory","Specialist wine bar, had an amazing Pinot Grigio here and typically I find Pinot tasteless. Lovely small places and occasionally has pop-up kitchens. The chef at Keppels started here."]
+]};
+
+const OTHER=[
+["Bobs Seafood Truck","The only place to get seafood to go in Folkestone. Don't go to Chummy's, it's not local and is a tourist trap"],
+["The Trawlers","You might have noticed that a lot of restaurants serve food from The Trawlers. This is a Fish Shop on the Harbour, with the Fishermen bringing in the catch of the day every morning except Sunday. Great value and super Fresh. We've been lucky enough to get local Turbot and Brill here (amongst other things)",true],
+["Folkestone West","I've not mentioned it because it's a bit rubbish really, larger houses and families for people that mostly commute to London, it does have a decent Nepalese shop here though."]
+];
+
+const TABS=[
+ {id:"places",label:"Places to Go",title:"Places to Go"},
+ {id:"eat",label:"Places to Eat",title:"Places to Eat",list:EAT},
+ {id:"drink",label:"Places to Drink",title:"Places to Drink",list:DRINK},
+ {id:"coffee",label:"Coffee",title:"Coffee",list:COFFEE},
+ {id:"sandgate",label:"Sandgate",title:"Sandgate",list:SANDGATE.items,intro:SANDGATE.intro},
+ {id:"other",label:"Other Mentions",title:"Other Mentions",list:OTHER,cls:"other",nophoto:true}
+];
+
+const $=(s,r=document)=>r.querySelector(s);
+const slug=s=>s.toLowerCase().replace(/\(.*?\)/g,"").replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+let curTab="places",curSub="harbour-arm";
+
+function placeholder(name,crab,folder){
+  const base="images/"+(folder?folder+"/":"")+slug(name);
+  const b=el("button","ph");b.type="button";b.setAttribute("aria-label","Photo slot for "+name+". Click to preview a photo from your computer.");
+  b.innerHTML='<span class="tag">'+esc(base)+'.jpg</span>'+(crab?'<span class="hidecrab"><svg><use href="#crab"/></svg></span>':"");
+  const img=new Image();img.alt=name;img.loading="lazy";
+  const exts=["jpg","jpeg","png","webp"];let i=0;
+  img.onload=()=>{b.classList.add("has")};
+  img.onerror=()=>{i++;if(i<exts.length)img.src=base+"."+exts[i];else img.remove()};
+  img.src=base+"."+exts[0];
+  b.prepend(img);
+  const inp=document.createElement("input");inp.type="file";inp.accept="image/*";inp.hidden=true;inp.id="f-"+folder+"-"+slug(name);
+  inp.onchange=()=>{const f=inp.files[0];if(!f)return;img.onerror=null;img.onload=()=>b.classList.add("has");img.src=URL.createObjectURL(f);if(!img.isConnected)b.prepend(img)};
+  b.onclick=()=>inp.click();b.append(inp);
+  return b;
+}
+function photo(name,crab,folder){
+  const list=IMGS[folder+"/"+slug(name)];
+  if(!list)return placeholder(name,crab,folder);
+  const w=el("div","pic"),track=el("div","track");
+  list.forEach((it,i)=>{const im=new Image();im.src=it.s;im.alt=name+(list.length>1?" photo "+(i+1)+" of "+list.length:"");im.loading=i?"lazy":"eager";im.draggable=false;im.style.objectPosition=it.p;const sl=el("div","slide");sl.append(im);track.append(sl)});
+  w.append(track);
+  if(crab)w.append(el("span","hidecrab",'<svg><use href="#crab"/></svg>'));
+  if(list.length>1){
+    const nav=el("div","nav"),prev=el("button","","&larr;"),next=el("button","","&rarr;"),cnt=el("span","cnt","1 / "+list.length);
+    prev.type=next.type="button";prev.setAttribute("aria-label","Previous photo");next.setAttribute("aria-label","Next photo");
+    const go=d=>track.scrollBy({left:d*track.clientWidth,behavior:"smooth"});
+    prev.onclick=()=>go(-1);next.onclick=()=>go(1);
+    track.tabIndex=0;track.setAttribute("aria-label",name+" photos");
+    track.onkeydown=e=>{if(e.key==="ArrowRight"){e.preventDefault();go(1)}else if(e.key==="ArrowLeft"){e.preventDefault();go(-1)}};
+    track.addEventListener("scroll",()=>{cnt.textContent=(Math.round(track.scrollLeft/track.clientWidth)+1)+" / "+list.length},{passive:true});
+    nav.append(prev,cnt,next);w.append(nav);
+  }
+  return w;
+}
+function paras(t){return t.split(/\n\n+/).map(p=>"<p>"+esc(p)+"</p>").join("")}
+let n=0;
+function card(name,text,crab,folder,nophoto){
+  const c=el("article","card"+(nophoto?" text":""));if(!nophoto)c.append(photo(name,crab,folder));
+  n++;c.append(el("div","body","<h3>"+esc(name)+"</h3><p>"+esc(text)+"</p>"));return c;
+}
+
+function render(){
+  const tab=TABS.find(t=>t.id===curTab)||TABS[0];
+  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.id===tab.id));
+  const subs=$("#subs");subs.hidden=tab.id!=="places";
+  document.querySelectorAll(".sub").forEach(b=>b.setAttribute("aria-selected",b.dataset.id===curSub));
+  n=0;const m=$("#main");m.innerHTML="";m.className=tab.cls||"";
+  if(tab.id==="places"){
+    const p=PLACES.find(x=>x.id===curSub)||PLACES[0];
+    m.append(el("h2","",esc(p.title)));
+    const f=el("div","feature");f.append(photo(p.title,p.crab,"places"));
+    f.append(el("div","copy",paras(p.text)));m.append(f);
+    if(p.parts){const g=el("div","parts");p.parts.forEach(x=>g.append(card(x.name,x.text,false,"places")));m.append(g)}
+  }else{
+    m.append(el("h2","",esc(tab.title)));
+    if(tab.id==="sandgate"){m.append(el("div","copy intro",paras(tab.intro)))}
+    else if(tab.intro)m.append(el("p","intro",esc(tab.intro)));
+    const g=el("div","grid");tab.list.forEach(i=>g.append(card(i[0],i[1],i[2],tab.id,tab.nophoto)));m.append(g);
+  }
+}
+function go(t,s,push){curTab=t;if(s)curSub=s;render();if(push!==false){const h=t==="places"?"places-"+curSub:t;if(location.hash!=="#"+h)history.replaceState(null,"","#"+h)}}
+function fromHash(){const h=location.hash.slice(1);if(h.startsWith("places-")){const s=h.slice(7);if(PLACES.some(p=>p.id===s))return go("places",s,false)}
+  if(TABS.some(t=>t.id===h))return go(h,null,false);go("places","harbour-arm",false)}
+
+TABS.forEach(t=>{const b=el("button","tab",esc(t.label));b.type="button";b.setAttribute("role","tab");b.dataset.id=t.id;b.onclick=()=>go(t.id);$("#tabs").append(b)});
+PLACES.forEach(p=>{const b=el("button","sub",esc(p.label));b.type="button";b.setAttribute("role","tab");b.dataset.id=p.id;b.onclick=()=>go("places",p.id);$("#subs").append(b)});
+$("#peek").onclick=e=>{const b=e.currentTarget;b.classList.toggle("go")};
+window.addEventListener("hashchange",fromHash);
+fromHash();
+</script>
+</body>
+</html>
